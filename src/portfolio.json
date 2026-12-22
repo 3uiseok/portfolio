@@ -166,6 +166,26 @@
       "featured": true
     },
     {
+      "id": "challengers-world",
+      "name": "챌린저스월드 · 메이플스토리 캐릭터 성장 트래커",
+      "period": "2026.12",
+      "role": "개인 프로젝트 · 설계 및 개발 전체",
+      "summary": "넥슨 Open API 로 메이플스토리 챌린저스 월드 캐릭터의 레벨 · 장비 · 성장 기록을 매일 수집해 보여 주는 웹 서비스입니다.",
+      "description": [
+        "웹(Next.js)과 API(FastAPI)를 분리하고 PostgreSQL · Redis · 수집 worker 까지 Docker Compose 로 구성했습니다.",
+        "닉네임으로 캐릭터를 등록하면 매일 스냅샷을 쌓아 장비 · 심볼 · HEXA 변경 이력과 레벨 · 전투력 성장 그래프를 보여 줍니다.",
+        "인게임 배치를 본뜬 장비창과 프리셋 전환, 등록 캐릭터끼리 성장을 겨루는 애니메이션 성장 레이스를 만들었습니다.",
+        "챌린저스 1~4 월드 종합 랭킹 약 47만 명을 매일 전수 집계해 직업 분포 · 평균 레벨 통계와 캐릭터별 월드 상위 % 를 계산합니다.",
+        "API 호출 한도 관리, 점검 · 데이터 준비 중 재시도, 비밀번호 변경 시 기존 로그인 토큰 무효화를 넣었습니다.",
+        "도메인을 연결하고 Caddy 리버스 프록시로 Let's Encrypt 자동 HTTPS 를 적용해 공개했습니다."
+      ],
+      "tech": ["Python", "FastAPI", "SQLAlchemy", "Alembic", "PostgreSQL", "Redis", "APScheduler", "pytest", "TypeScript", "Next.js", "React", "Tailwind CSS", "Docker Compose", "Caddy", "NEXON Open API", "Claude Code"],
+      "links": [
+        { "label": "사이트", "url": "https://yangtti.cloud" }
+      ],
+      "featured": true
+    },
+    {
       "id": "palserver-tools",
       "name": "Palworld 전용 서버 운영 자동화",
       "period": "2026.07",
