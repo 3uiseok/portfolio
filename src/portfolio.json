@@ -178,10 +178,11 @@
         "포인트는 회원 행을 잠그고 내역과 한 트랜잭션으로 처리하며, 중복 방지 키로 같은 보상이 두 번 쌓이지 않게 했습니다.",
         "첨부한 사진 · 영상은 외부 네트워크와 분리한 변환 서비스에서 ffmpeg · libvips 로 새로 만든 파일만 저장해 보여 줍니다.",
         "로그인은 Supabase Auth 로 통합해 Tripplan 과 계정을 함께 쓰고, 각 서비스가 JWT 를 직접 검증합니다.",
+        "도메인(yangtti.cloud)은 가비아에서 구매해 연결했고, Caddy 로 자동 HTTPS 를 적용해 세 서비스를 한 도메인의 경로로 나눠 공개했습니다.",
         "관리자 화면에서 회원 · 게시판 · 상점을 관리하고, 게시판별 열람 레벨과 글쓰기 권한 · 포인트를 재배포 없이 바꿀 수 있습니다.",
         "Testcontainers 로 실제 PostgreSQL 에 대해 테스트하고, Playwright E2E 까지 GitHub Actions 에서 실행합니다."
       ],
-      "tech": ["Kotlin", "JDK 25", "Spring Boot", "Spring Security", "MyBatis", "Maven", "PostgreSQL", "Supabase Auth", "Flyway", "TypeScript", "React", "Vite", "OpenAPI", "ffmpeg", "Testcontainers", "WireMock", "Vitest", "Playwright", "Docker Compose", "Nginx", "Caddy", "GitHub Actions", "Claude Code"],
+      "tech": ["Kotlin", "JDK 25", "Spring Boot", "Spring Security", "MyBatis", "Maven", "PostgreSQL", "Supabase Auth", "Flyway", "TypeScript", "React", "Vite", "OpenAPI", "ffmpeg", "Testcontainers", "WireMock", "Vitest", "Playwright", "Docker Compose", "Nginx", "Caddy", "가비아 (도메인)", "GitHub Actions", "Claude Code"],
       "links": [
         { "label": "사이트", "url": "https://yangtti.cloud" }
       ],
@@ -189,18 +190,20 @@
     },
     {
       "id": "tripplan",
-      "name": "Tripplan · 네이버 지도 여행 일정",
+      "name": "Tripplan · 네이버 지도 API 여행 일정",
       "period": "2026.12 - 현재",
       "role": "개인 프로젝트 · 설계 및 개발 전체",
       "summary": "네이버 지도에서 장소를 고르고 선으로 이어 여행 동선과 일정을 만드는 웹 서비스입니다.",
       "description": [
-        "장소 검색 결과를 바로 일정에 추가하고, 끌어서 순서를 바꾸면 지도의 동선이 함께 바뀝니다.",
+        "네이버 지도 JavaScript API v3 로 지도 위에 장소 마커와 장소를 잇는 동선을 그리고, 끌어서 순서를 바꾸면 지도도 함께 바뀝니다.",
+        "네이버 클라우드 Maps 의 Geocoding · Reverse Geocoding 으로 주소와 좌표를 서로 변환하고, Directions 5 로 자동차 경로 · 거리 · 소요 시간을 받아 옵니다.",
+        "네이버 지역 검색 API 의 결과를 목록에서 바로 일정에 추가할 수 있습니다.",
         "장소 사이마다 네이버 길찾기(자동차 · 도보 · 대중교통)로 바로 이동할 수 있습니다.",
         "일정 서비스와 지도 연동 서비스를 분리해, 네이버 API 에 장애가 나도 일정 기능은 영향을 받지 않게 했습니다.",
-        "외부 API 호출에 시간 제한과 Resilience4j 재시도 · 서킷 브레이커를 두고, 사용자별 호출 횟수를 제한합니다.",
+        "외부 API 호출에 시간 제한과 Resilience4j 재시도 · 서킷 브레이커를 두고, 사용자별 횟수와 전체 사용량을 제한해 API 한도를 넘지 않게 관리합니다.",
         "가짜 로그인 · 가짜 네이버 서버를 함께 구성해 실제 키 없이도 개발하고 테스트할 수 있습니다."
       ],
-      "tech": ["Kotlin", "JDK 25", "Spring Boot", "Spring Security", "MyBatis", "Resilience4j", "Maven", "PostgreSQL", "Supabase Auth", "Flyway", "TypeScript", "React", "Vite", "dnd kit", "NAVER Maps API", "OpenAPI", "Testcontainers", "WireMock", "Playwright", "Docker Compose", "Nginx", "GitHub Actions", "Claude Code"],
+      "tech": ["Kotlin", "JDK 25", "Spring Boot", "Spring Security", "MyBatis", "Resilience4j", "Maven", "PostgreSQL", "Supabase Auth", "Flyway", "TypeScript", "React", "Vite", "dnd kit", "NAVER Maps JavaScript API", "NAVER Geocoding", "NAVER Directions 5", "NAVER 지역 검색 API", "OpenAPI", "Testcontainers", "WireMock", "Playwright", "Docker Compose", "Nginx", "GitHub Actions", "Claude Code"],
       "links": [
         { "label": "사이트", "url": "https://yangtti.cloud/tripplan" }
       ],
@@ -218,7 +221,7 @@
         "인게임 배치를 본뜬 장비창과 프리셋 전환, 등록 캐릭터끼리 성장을 겨루는 애니메이션 성장 레이스를 만들었습니다.",
         "챌린저스 1~4 월드 종합 랭킹 약 47만 명을 매일 전수 집계해 직업 분포 · 평균 레벨 통계와 캐릭터별 월드 상위 % 를 계산합니다.",
         "로그인 없이 쓰도록 캐릭터 목록을 쿠키에 저장하고, API 호출 한도 관리와 방문자별 요청 제한, 점검 · 데이터 준비 중 재시도를 넣었습니다.",
-        "도메인을 연결하고 Caddy 리버스 프록시로 Let's Encrypt 자동 HTTPS 를 적용해 공개했습니다."
+        "가비아에서 구매한 도메인을 연결하고 Caddy 리버스 프록시로 Let's Encrypt 자동 HTTPS 를 적용해 공개했습니다."
       ],
       "tech": ["Python", "FastAPI", "SQLAlchemy", "Alembic", "PostgreSQL", "Redis", "APScheduler", "pytest", "TypeScript", "Next.js", "React", "Tailwind CSS", "Docker Compose", "Caddy", "NEXON Open API", "Claude Code"],
       "links": [
